@@ -53,7 +53,11 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
-
+      - name: Verify dependencies
+        run: |
+          echo "Checking package.json..."
+          node -p "require('./package.json').devDependencies.esbuild"
+          node -p "require('./package.json').dependencies.vite"
   deploy:
     environment:
       name: github-pages
