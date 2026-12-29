@@ -1,75 +1,59 @@
 
-name: Deploy Google AI Studio App
+name: Deploy to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
-      - master
-
+    branches: ["main", "master"]
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
   id-token: write
 
 concurrency:
-  group: cloud-run-deployment
+  group: "pages"
   cancel-in-progress: false
 
-env:
-  PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
-  REGION: asia-southeast1
-  SERVICE: ai-studio-app
-
 jobs:
-  deploy:
-    name: Build and Deploy
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Lấy source code từ GitHub
-      - name: Checkout source code
+      - name: Checkout
         uses: actions/checkout@v4
 
-      # 2. Kiểm tra cấu trúc dự án
-      - name: Check project files
-        run: |
-          test -f package.json || {
-            echo "ERROR: package.json not found!"
-            exit 1
-          }
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
 
-      # 3. Xác thực Google Cloud
-      - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v3
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          project_id: ${{ env.PROJECT_ID }}
-          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
-          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          node-version: "20"
+          cache: "npm"
 
-      # 4. Build và Deploy lên Cloud Run
-      - name: Deploy to Cloud Run
-        id: deploy
-        uses: google-github-actions/deploy-cloudrun@v3
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          project_id: ${{ env.PROJECT_ID }}
-          service: ${{ env.SERVICE }}
-          region: ${{ env.REGION }}
-          source: ./
+          path: ./dist
 
-          # API Key được cấp cho backend khi chạy
-          env_vars: |-
-            GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}
-            NODE_ENV=production
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
-          # Cho phép người dùng truy cập website
-          flags: '--allow-unauthenticated'
+    runs-on: ubuntu-latest
+    needs: build
 
-      # 5. Hiển thị đường dẫn website
-      - name: Show deployment URL
-        run: |
-          echo "================================"
-          echo "DEPLOYMENT SUCCESSFUL!"
-          echo "Website: ${{ steps.deploy.outputs.url }}"
-          echo "================================"
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
