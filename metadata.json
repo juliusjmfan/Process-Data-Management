@@ -1,0 +1,6 @@
+{
+  "name": "ProcFlow NPI — Quản lý Quy trình Dự án NPI",
+  "description": "Ứng dụng quản lý dữ liệu dự án NPI chuyên sâu về quy trình sản xuất: Stage-Gate, lưu đồ PFD, cân bằng chuyền, PFMEA, Control Plan, tính toán SPC/Cpk, ECN/ECO và tài liệu kỹ thuật.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

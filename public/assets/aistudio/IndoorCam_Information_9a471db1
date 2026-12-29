@@ -1,0 +1,16 @@
+Product,PCB,SMT,SMT2,QC SMT,CNC CUTING,Combining,CUTTING,DIP,SELECTIVE,QC DIP,LAQ,DIP2,OPTICS ASM,QC DIP2,HARD TEST,Focusing,Wifi Calibration,PreASM,PreASM Dry,ASM GRA,UF Print,ASSEMBLY,CALIB RDR,ASM TEST,Wifi Power,CALIBRATION,SOUND CALIBRATION,IMP ASM,Impermeability,Chart Test,LONG,SOUND TEST,TESTROOM,QC GRA,QC,Weight checker,IMP QC,PKG
+IndoorCam,HC.001.MB1.001v8,1,,2,,,,3,,,,4,,5,6,7,,,,,,8,,,,9,,,,10,13,11,12,,14,,,15
+IndoorCam,HC.001.MB1.001v9,1,,2,4,,,3,,,,5,,6,7,8,,,,,,9,,,,10,,,,11,14,12,13,,15,,,16
+IndoorCam,HC.001.PW1.001v9,1,,2,,,,3,,4,,,,,5,,,,,,,6,,,,,,,,,,,,,,,,
+IndoorCam,HC.001.PW1.001v11,1,,2,,,,3,,4,,,,,5,,6,,,,,7,,,,,,,,,,,,,,,,
+IndoorCam,HC.001.PW1.001v12,1,,2,,,,3,,4,,,,,5,,6,,,,,7,,,,,,,,,,,,,,,,
+IndoorCam,HC.001.PW1.001v14_8XX,1,,2,5,,,3,,4,,,,,6,,,,,,,7,,,,,,,,,,,,,,,,
+IndoorCam,HC.001.PW1.001v14_9XX,1,,2,5,,,3,,4,,,,,6,,,,,,,7,,,,,,,,,,,,,,,,
+IndoorCam,HC.001.IRL.001v2,1,,2,,,,,,,,,,,3,,,,,,,4,,,,,,,,,,,,,,,,
+IndoorCam,HC.001.IRL.001v3,1,,2,,,,,,,,,,,3,,,,,,,4,,,,,,,,,,,,,,,,
+IndoorCam,HC.001.IRL.001v4,1,,2,,,,,,,,,,,3,,,,,,,4,,,,,,,,,,,,,,,,
+IndoorCam,HC.001.IRL.001v5_IC_8EU_HRD,1,,2,,,,,,,,,,,3,,,,,,,4,,,,,,,,,,,,,,,,
+IndoorCam,HC.001.IRL.001v5,1,,2,,,,,,,,,,,3,,,,,,,4,,,,,,,,,,,,,,,,
+IndoorCam,HC.001.MIC.001v3,1,,2,,,,,,,,,,,3,,,,,,,4,,,,,,,,,,,,,,,,
+IndoorCam,Front,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+IndoorCam,Stand,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,1,,,
